@@ -160,13 +160,13 @@ node -e "JSON.parse(require('fs').readFileSync('./data/martinez-ares/chunk-1980-
 
 ### Base URL
 ```
-https://nandovejer.github.io/ares-api/data/
+https://nandomunoz.com/api-coac/data/
 ```
 
 ### Quick Start
 
 ```javascript
-const BASE = 'https://nandovejer.github.io/ares-api/data/';
+const BASE = 'https://nandomunoz.com/api-coac/data/';
 
 // List all authors
 const authors = await fetch(BASE + 'authors.json').then(r => r.json());
