@@ -9,7 +9,7 @@ Complete code examples for consuming the **ares-api** from various frameworks an
 ### Basic Fetch
 
 ```javascript
-const BASE_API = 'https://nandovejer.github.io/ares-api/data/';
+const BASE_API = 'https://nandomunoz.com/api-coac/data/';
 
 // Fetch works from a specific decade
 async function getChunk(year) {
@@ -35,7 +35,7 @@ getChunk(1998).then(works => {
 
 ```javascript
 class AresAPI {
-  constructor(baseUrl = 'https://nandovejer.github.io/ares-api/data/') {
+  constructor(baseUrl = 'https://nandomunoz.com/api-coac/data/') {
     this.baseUrl = baseUrl;
     this.searchIndex = null;
   }
@@ -90,7 +90,7 @@ console.log(work); // Full work object
 ```jsx
 import { useState, useEffect } from 'react';
 
-function useAresAPI(baseUrl = 'https://nandovejer.github.io/ares-api/data/') {
+function useAresAPI(baseUrl = 'https://nandomunoz.com/api-coac/data/') {
   const [works, setWorks] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
@@ -161,10 +161,10 @@ function SearchWorks() {
   useEffect(() => {
     // Load all works on mount
     Promise.all([
-      fetch('https://nandovejer.github.io/ares-api/data/chunk-1965-1979.json').then(r => r.json()),
-      fetch('https://nandovejer.github.io/ares-api/data/chunk-1980-1999.json').then(r => r.json()),
-      fetch('https://nandovejer.github.io/ares-api/data/chunk-2000-2019.json').then(r => r.json()),
-      fetch('https://nandovejer.github.io/ares-api/data/chunk-2020-2033.json').then(r => r.json())
+      fetch('https://nandomunoz.com/api-coac/data/chunk-1965-1979.json').then(r => r.json()),
+      fetch('https://nandomunoz.com/api-coac/data/chunk-1980-1999.json').then(r => r.json()),
+      fetch('https://nandomunoz.com/api-coac/data/chunk-2000-2019.json').then(r => r.json()),
+      fetch('https://nandomunoz.com/api-coac/data/chunk-2020-2033.json').then(r => r.json())
     ]).then(chunks => {
       const combined = chunks.flat();
       setAllWorks(combined);
@@ -246,7 +246,7 @@ export default SearchWorks;
 <script setup>
 import { ref } from 'vue';
 
-const BASE_API = 'https://nandovejer.github.io/ares-api/data/';
+const BASE_API = 'https://nandomunoz.com/api-coac/data/';
 const selectedYear = ref(1998);
 const works = ref([]);
 const loading = ref(false);
@@ -332,7 +332,7 @@ interface SearchEntry {
 class AresAPIClient {
   private baseUrl: string;
 
-  constructor(baseUrl: string = 'https://nandovejer.github.io/ares-api/data/') {
+  constructor(baseUrl: string = 'https://nandomunoz.com/api-coac/data/') {
     this.baseUrl = baseUrl;
   }
 
@@ -383,7 +383,7 @@ import requests
 from typing import List, Optional
 from dataclasses import dataclass
 
-BASE_API = 'https://nandovejer.github.io/ares-api/data/'
+BASE_API = 'https://nandomunoz.com/api-coac/data/'
 
 @dataclass
 class Work:
@@ -454,21 +454,21 @@ print(f"Found {len(results)} results for 'piratas'")
 
 ```bash
 # Get all works from 1998
-curl https://nandovejer.github.io/ares-api/data/chunk-1980-1999.json | jq '.[] | select(.year == 1998)'
+curl https://nandomunoz.com/api-coac/data/chunk-1980-1999.json | jq '.[] | select(.year == 1998)'
 
 # Get all works from 1970
-curl https://nandovejer.github.io/ares-api/data/chunk-1965-1979.json | jq '.[] | select(.year == 1970)'
+curl https://nandomunoz.com/api-coac/data/chunk-1965-1979.json | jq '.[] | select(.year == 1970)'
 
 # Search the index
-curl https://nandovejer.github.io/ares-api/data/search-index.json | jq '.[] | select(.tokens | contains("piratas"))'
+curl https://nandomunoz.com/api-coac/data/search-index.json | jq '.[] | select(.tokens | contains("piratas"))'
 
 # Count works by decade
-curl https://nandovejer.github.io/ares-api/data/chunk-2000-2019.json | jq 'length'
+curl https://nandomunoz.com/api-coac/data/chunk-2000-2019.json | jq 'length'
 
 # Get COAC winners
-curl https://nandovejer.github.io/ares-api/data/chunk-1980-1999.json | jq '.[] | select(.coac == true and .awards.coac_rank == 1)'
+curl https://nandomunoz.com/api-coac/data/chunk-1980-1999.json | jq '.[] | select(.coac == true and .awards.coac_rank == 1)'
 ```
 
 ---
 
-**All examples use `nandovejer` as a placeholder. Replace with your actual GitHub username.**
+**All examples use `nandomunoz` as a placeholder. Replace with your actual GitHub username.**

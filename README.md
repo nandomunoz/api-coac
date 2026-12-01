@@ -18,7 +18,7 @@ A lightweight, zero-dependency static API for the complete discography and works
 
 ### Base URL
 ```
-https://nandovejer.github.io/ares-api/data/
+https://nandomunoz.com/api-coac/data/
 ```
 
 ### Available Endpoints
@@ -92,7 +92,7 @@ Returns all works from a given era as an array of work objects.
 
 #### Get all works from a specific decade
 ```javascript
-const BASE_API = 'https://nandovejer.github.io/ares-api/data/';
+const BASE_API = 'https://nandomunoz.com/api-coac/data/';
 
 async function getChunkByYear(year) {
   let start = 1980, end = 1999;
@@ -150,7 +150,7 @@ function AresWorksViewer() {
 
   useEffect(() => {
     setLoading(true);
-    fetch('https://nandovejer.github.io/ares-api/data/chunk-1998-2010.json')
+    fetch('https://nandomunoz.com/api-coac/data/chunk-1998-2010.json')
       .then(res => res.json())
       .then(data => {
         setWorks(data);

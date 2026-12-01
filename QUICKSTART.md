@@ -27,10 +27,10 @@ pnpm validate
 Once deployed to GitHub Pages, your API will be at:
 
 ```
-https://nandovejer.github.io/ares-api/data/
+https://nandomunoz.com/api-coac/data/
 ```
 
-> **Replace `nandovejer` with your actual GitHub username throughout all examples.**
+> **Replace `nandomunoz` with your actual GitHub username throughout all examples.**
 
 ---
 
@@ -46,7 +46,7 @@ else if (year >= 2000 && year <= 2019) chunk = "2000-2019";
 else if (year >= 2020) chunk = "2020-2033";
 else if (year >= 1965) chunk = "1965-1979";
 
-fetch(`https://nandovejer.github.io/ares-api/data/chunk-${chunk}.json`)
+fetch(`https://nandomunoz.com/api-coac/data/chunk-${chunk}.json`)
   .then((r) => r.json())
   .then((works) => console.log(works));
 ```
@@ -54,7 +54,7 @@ fetch(`https://nandovejer.github.io/ares-api/data/chunk-${chunk}.json`)
 ### Search for works
 
 ```javascript
-fetch("https://nandovejer.github.io/ares-api/data/search-index.json")
+fetch("https://nandomunoz.com/api-coac/data/search-index.json")
   .then((r) => r.json())
   .then((index) => {
     const results = index.filter((item) => item.tokens.includes("piratas"));
@@ -102,7 +102,7 @@ Each work contains:
 ### Load works from year 2015
 
 ```javascript
-fetch("https://nandovejer.github.io/ares-api/data/chunk-2000-2019.json")
+fetch("https://nandomunoz.com/api-coac/data/chunk-2000-2019.json")
   .then((r) => r.json())
   .then((works) => works.filter((w) => w.year === 2015))
   .then((works) => console.log(works));
@@ -111,7 +111,7 @@ fetch("https://nandovejer.github.io/ares-api/data/chunk-2000-2019.json")
 ### Load works from year 1975
 
 ```javascript
-fetch("https://nandovejer.github.io/ares-api/data/chunk-1965-1979.json")
+fetch("https://nandomunoz.com/api-coac/data/chunk-1965-1979.json")
   .then((r) => r.json())
   .then((works) => works.filter((w) => w.year === 1975))
   .then((works) => console.log(works));
@@ -131,7 +131,7 @@ if (work.coac && work.awards.coac_rank === 1) {
 ### Get all COAC winners from 2000-2019
 
 ```javascript
-fetch("https://nandovejer.github.io/ares-api/data/chunk-2000-2019.json")
+fetch("https://nandomunoz.com/api-coac/data/chunk-2000-2019.json")
   .then((r) => r.json())
   .then((works) => works.filter((w) => w.coac && w.awards.coac_rank === 1))
   .then((winners) => console.log(winners));
@@ -140,7 +140,7 @@ fetch("https://nandovejer.github.io/ares-api/data/chunk-2000-2019.json")
 ### Search by director in 1980-1999
 
 ```javascript
-fetch("https://nandovejer.github.io/ares-api/data/chunk-1980-1999.json")
+fetch("https://nandomunoz.com/api-coac/data/chunk-1980-1999.json")
   .then((r) => r.json())
   .then((works) => works.filter((w) => w.director.includes("Subiela")))
   .then((works) => console.log(works));
@@ -152,15 +152,15 @@ fetch("https://nandovejer.github.io/ares-api/data/chunk-1980-1999.json")
 
 ```bash
 # Get all 1998 works
-curl 'https://nandovejer.github.io/ares-api/data/chunk-1980-1999.json' | \
+curl 'https://nandomunoz.com/api-coac/data/chunk-1980-1999.json' | \
   jq '.[] | select(.year == 1998)'
 
 # Get all 1970 works
-curl 'https://nandovejer.github.io/ares-api/data/chunk-1965-1979.json' | \
+curl 'https://nandomunoz.com/api-coac/data/chunk-1965-1979.json' | \
   jq '.[] | select(.year == 1970)'
 
 # Search for 'piratas'
-curl 'https://nandovejer.github.io/ares-api/data/search-index.json' | \
+curl 'https://nandomunoz.com/api-coac/data/search-index.json' | \
   jq '.[] | select(.tokens | contains("piratas"))'
 ```
 

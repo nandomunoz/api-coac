@@ -3,7 +3,7 @@
 # Site metadata
 title: api-coac
 description: Static JSON API for COAC — Concurso Oficial de Agrupaciones Carnavalescas de Cádiz
-github_username: nandovejer
+github_username: nandomunoz
 
 # Build settings
 theme: null
@@ -36,7 +36,7 @@ markdown: kramdown
 
 # URL settings
 baseurl: /api-coac
-url: https://nandovejer.github.io
+url: https://nandomunoz.github.io
 
 # Collections
 collections_dir: data
