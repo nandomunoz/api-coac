@@ -75,6 +75,24 @@ class CarnivalTimeline extends HTMLElement {
     return [...new Set(Object.values(section))].join(", ");
   }
 
+  #esc(value) {
+    return String(value ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  #safeUrl(url) {
+    try {
+      const parsed = new URL(url);
+      return parsed.protocol === "https:" ? this.#esc(parsed.href) : null;
+    } catch {
+      return null;
+    }
+  }
+
   #youtubeUrl(name, type) {
     const q = encodeURIComponent(`'${type}' ${name}`).replace(/%20/g, "+");
     return `https://www.youtube.com/results?search_query=${q}`;
@@ -90,7 +108,7 @@ class CarnivalTimeline extends HTMLElement {
   #renderError(msg) {
     this.shadowRoot.innerHTML = `
       <style>${this.#getStyles()}</style>
-      <div class="state-msg state-error">Error al cargar los datos: ${msg}</div>
+      <div class="state-msg state-error">Error al cargar los datos: ${this.#esc(msg)}</div>
     `;
   }
 
@@ -115,21 +133,28 @@ class CarnivalTimeline extends HTMLElement {
         const cardsHtml = grouped[year]
           .map((item) => {
             const rank = item.awards?.coac_rank;
-            const sources = (item.sources ?? []).slice(0, 3);
-            const letra = this.#uniqueAuthors(item.lyrics ?? {});
-            const musica = this.#uniqueAuthors(item.music ?? {});
-            const ytUrl = this.#youtubeUrl(item.name, item.type);
-            const letrasUrl = item.lyrics_source?.[0]?.url ?? null;
+            const sources = (item.sources ?? [])
+              .slice(0, 3)
+              .map((s) => ({ name: this.#esc(s.name), url: this.#safeUrl(s.url) }))
+              .filter((s) => s.url);
+            const letra = this.#esc(this.#uniqueAuthors(item.lyrics ?? {}));
+            const musica = this.#esc(this.#uniqueAuthors(item.music ?? {}));
+            const ytUrl = this.#esc(this.#youtubeUrl(item.name, item.type));
+            const letrasUrl = this.#safeUrl(item.lyrics_source?.[0]?.url);
+            const letrasName = this.#esc(item.lyrics_source?.[0]?.name);
+            const name = this.#esc(item.name);
+            const type = this.#esc(item.type);
+            const rankText = typeof rank === "number" ? `${rank}º Premio COAC` : this.#esc(rank);
 
             return `
           <div class="timeline-card">
             <div class="card-header">
-              <h3>${item.name}</h3>
-              <span class="tag ${item.type}">${item.type}</span>
+              <h3>${name}</h3>
+              <span class="tag ${type}">${type}</span>
             </div>
-            ${rank != null ? `<div class="award-badge">🏅 ${typeof rank === "number" ? `${rank}º Premio COAC` : rank}</div>` : ""}
+            ${rank != null ? `<div class="award-badge">🏅 ${rankText}</div>` : ""}
             <div class="meta-info">
-              <div>Dirección: <span>${item.director || "No consta"}</span></div>
+              <div>Dirección: <span>${this.#esc(item.director || "No consta")}</span></div>
             </div>
             ${
               letra || musica
@@ -159,7 +184,7 @@ class CarnivalTimeline extends HTMLElement {
             <div class="card-actions">
               ${
                 letrasUrl
-                  ? `<a class="letras-link" href="${letrasUrl}" target="_blank" rel="noopener" aria-label="Ver letra de ${item.name}" title="${item.lyrics_source[0].name}">
+                  ? `<a class="letras-link" href="${letrasUrl}" target="_blank" rel="noopener" aria-label="Ver letra de ${name}" title="${letrasName}">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
                   <polyline points="14 2 14 8 20 8"/>
@@ -170,7 +195,7 @@ class CarnivalTimeline extends HTMLElement {
               </a>`
                   : ""
               }
-              <a class="yt-link" href="${ytUrl}" target="_blank" rel="noopener" aria-label="Buscar ${item.name} en YouTube" title="Buscar en YouTube">
+              <a class="yt-link" href="${ytUrl}" target="_blank" rel="noopener" aria-label="Buscar ${name} en YouTube" title="Buscar en YouTube">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2C0 8.1 0 12 0 12s0 3.9.6 5.8a3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1C24 15.9 24 12 24 12s0-3.9-.5-5.8zM9.8 15.5V8.5l6.2 3.5-6.2 3.5z"/>
                 </svg>
@@ -182,7 +207,7 @@ class CarnivalTimeline extends HTMLElement {
           })
           .join("");
 
-        const finalUrl = this.#finalCoacMap.get(Number(year));
+        const finalUrl = this.#safeUrl(this.#finalCoacMap.get(Number(year)));
         const finalLink = finalUrl
           ? `  <a class="final-link" href="${finalUrl}" target="_blank" rel="noopener" title="Ver la final ${year}">${finalIcon}<span>Ver la final</span></a>`
           : "";

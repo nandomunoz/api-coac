@@ -20,7 +20,7 @@ exclude:
   - node_modules
   - .github
   - .gitignore
-  - README.md (keep it, but Jekyll won't process it)
+  - README.md
 
 # Include in build
 include:
