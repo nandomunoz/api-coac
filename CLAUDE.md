@@ -22,7 +22,7 @@ Provide a structured, searchable, and globally accessible API for researchers, c
 - **Current authors:** Antonio Martínez Ares (1965–2033)
 - **Consumers:** Web frontends, mobile apps, academic projects, carnival databases
 - **Distribution:** GitHub Pages with native CORS enabled
-- **Licensing:** MIT Open Source
+- **Licensing:** MIT for the code; the data comes from the cited public sources and is not covered by the MIT License
 
 ---
 

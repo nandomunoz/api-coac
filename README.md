@@ -10,7 +10,7 @@ A lightweight, zero-dependency static API for the complete discography and works
 - 🌐 **CORS-Enabled:** Global access via GitHub Pages
 - ⚡ **Zero Dependencies:** No servers, no build steps
 - 📱 **Mobile-Friendly:** Sub-second load times over standard networks
-- 📖 **MIT Licensed:** 100% Open Source
+- 📖 **MIT Licensed code:** 100% open source (the data is not covered: see [Licensing](#licensing))
 
 ---
 
@@ -250,9 +250,9 @@ node -e "JSON.parse(require('fs').readFileSync('./data/chunk-1980-1999.json'))"
 
 ## Licensing
 
-This project is licensed under the **MIT License** – see the [LICENSE](LICENSE) file for complete details.
+The **code** of this project (pages, scripts and the structure of the JSON files) is licensed under the **MIT License** – see the [LICENSE](LICENSE) file for complete details.
 
-All data represents public artistic works and historical records.
+**The data is not covered by the MIT License.** The records in `data/` (titles, names, credits, awards and years) are factual information compiled from the public sources cited in each record (`sources` and `lyrics_source`). Check the terms of each source before reusing the data in bulk.
 
 ---
 
